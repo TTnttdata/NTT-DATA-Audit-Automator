@@ -1,0 +1,112 @@
+{
+  "target": {
+    "ial": "IAL2",
+    "aal": "AAL2",
+    "fal": "FAL2",
+    "metadata": {}
+  },
+  "achieved_ial": "IAL2",
+  "achieved_aal": "AAL2",
+  "achieved_fal": "FAL2",
+  "gaps": [],
+  "used_signals": [
+    {
+      "kind": "identity_evidence",
+      "present": true,
+      "confidence": 0.9,
+      "source_refs": [
+        "gs://bucket/normalized_docs/customer/doc1.json"
+      ],
+      "details": {
+        "note": "Policy describes acceptable identity evidence collection."
+      }
+    },
+    {
+      "kind": "identity_resolution",
+      "present": true,
+      "confidence": 0.8,
+      "source_refs": [
+        "sharepoint://tenant/sites/site/source_documents/iam_policy.docx"
+      ],
+      "details": {}
+    },
+    {
+      "kind": "identity_validation",
+      "present": true,
+      "confidence": 0.8,
+      "source_refs": [
+        "sharepoint://tenant/sites/site/source_documents/iam_policy.docx"
+      ],
+      "details": {}
+    },
+    {
+      "kind": "verification",
+      "present": true,
+      "confidence": 0.75,
+      "source_refs": [
+        "gs://bucket/normalized_docs/customer/doc2.json"
+      ],
+      "details": {}
+    },
+    {
+      "kind": "mfa",
+      "present": true,
+      "confidence": 0.95,
+      "source_refs": [
+        "gs://bucket/normalized_docs/customer/entra_config.json"
+      ],
+      "details": {}
+    },
+    {
+      "kind": "session_management",
+      "present": true,
+      "confidence": 0.9,
+      "source_refs": [
+        "gs://bucket/normalized_docs/customer/iam_policy.json"
+      ],
+      "details": {}
+    },
+    {
+      "kind": "risk_assessment",
+      "present": true,
+      "confidence": 0.7,
+      "source_refs": [
+        "gs://bucket/normalized_docs/customer/risk_methodology.json"
+      ],
+      "details": {}
+    },
+    {
+      "kind": "federation_metadata",
+      "present": true,
+      "confidence": 0.9,
+      "source_refs": [
+        "gs://bucket/normalized_docs/customer/saml_metadata.xml"
+      ],
+      "details": {}
+    },
+    {
+      "kind": "assertion_protection",
+      "present": true,
+      "confidence": 0.85,
+      "source_refs": [
+        "gs://bucket/normalized_docs/customer/federation_policy.json"
+      ],
+      "details": {}
+    }
+  ],
+  "metadata": {
+    "min_confidence": 0.6,
+    "present_kinds": [
+      "assertion_protection",
+      "federation_metadata",
+      "identity_evidence",
+      "identity_resolution",
+      "identity_validation",
+      "mfa",
+      "risk_assessment",
+      "session_management",
+      "verification"
+    ],
+    "rules_version": "mvp-0.1"
+  }
+}

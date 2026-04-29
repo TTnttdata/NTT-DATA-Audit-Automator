@@ -28,8 +28,11 @@ class FakeSession:
         self.calls = []
         self.next_json = {}
 
-    def request(self, method, url, headers=None, json=None, timeout=None):
-        self.calls.append(("request", method, url, json))
+    def request(self, method, url, headers=None, json=None, data=None, timeout=None):
+        self.calls.append(("request", method, url, json, data))
+        # For upload_json we expect to parse an id from the JSON response.
+        if method.upper() == "PUT":
+            return FakeResp(200, json_data={"id": "uploaded-item-id"})
         return FakeResp(200, self.next_json)
 
     def get(self, url, headers=None, timeout=None):

@@ -31,6 +31,40 @@ class GraphRequestError(RuntimeError):
     pass
 
 
+def _sanitize_graph_error_payload(payload: Any) -> Any:
+    """Reduce risk of leaking sensitive details from Graph error payloads into logs/exceptions.
+
+    Keeps only common safe fields when present.
+    """
+    try:
+        if isinstance(payload, dict) and "error" in payload and isinstance(payload["error"], dict):
+            err = payload["error"]
+            return {
+                "code": err.get("code"),
+                "message": err.get("message"),
+                "innerError": err.get("innerError", {}).get("date") if isinstance(err.get("innerError"), dict) else None,
+            }
+    except Exception:
+        pass
+    # fallback: return a short string representation
+    s = str(payload)
+    return s[:500]
+
+
+def _should_retry(status_code: int) -> bool:
+    return status_code in (429, 502, 503, 504)
+
+
+def _get_retry_after_s(resp: requests.Response) -> Optional[int]:
+    ra = resp.headers.get("Retry-After")
+    if not ra:
+        return None
+    try:
+        return int(ra)
+    except Exception:
+        return None
+
+
 class M365SharePointClient:
     """Microsoft 365 / SharePoint client via Microsoft Graph (app-only)."""
 
@@ -180,30 +214,71 @@ class M365SharePointClient:
             raise GraphAuthError(f"Failed to acquire token: {result.get('error')}: {result.get('error_description')}")
         return result["access_token"]
 
-    def _request(self, method: str, url: str, *, json_body: Any = None) -> requests.Response:
-        token = self._get_access_token()
-        headers = {
-            "Authorization": f"Bearer {token}",
-            "Accept": "application/json",
+    def _request(
+        self,
+        method: str,
+        url: str,
+        *,
+        json_body: Any = None,
+        data: Any = None,
+        headers: Optional[Dict[str, str]] = None,
+        accept: str = "application/json",
+        max_retries: int = 5,
+    ) -> requests.Response:
+        """Perform a Graph request with basic retry/backoff for throttling and transient errors."""
+        base_headers: Dict[str, str] = {
+            "Authorization": f"Bearer {self._get_access_token()}",
+            "Accept": accept,
         }
         if json_body is not None:
-            headers["Content-Type"] = "application/json"
+            base_headers["Content-Type"] = "application/json"
+        if headers:
+            base_headers.update(headers)
 
-        resp = self.session.request(
-            method=method,
-            url=url,
-            headers=headers,
-            json=json_body,
-            timeout=self.timeout_s,
-        )
-        if resp.status_code >= 400:
-            # Try to extract Graph error payload
+        last_error: Optional[Exception] = None
+
+        for attempt in range(max_retries + 1):
+            resp = self.session.request(
+                method=method,
+                url=url,
+                headers=base_headers,
+                json=json_body,
+                data=data,
+                timeout=self.timeout_s,
+            )
+
+            if resp.status_code < 400:
+                return resp
+
+            if attempt < max_retries and _should_retry(resp.status_code):
+                retry_after = _get_retry_after_s(resp)
+                # simple exponential backoff, capped; honor Retry-After when present
+                backoff_s = retry_after if retry_after is not None else min(2**attempt, 16)
+                logging.warning(
+                    "Graph request transient failure (%s). Retrying in %ss (attempt %s/%s): %s %s",
+                    resp.status_code,
+                    backoff_s,
+                    attempt + 1,
+                    max_retries,
+                    method,
+                    url,
+                )
+                import time
+
+                time.sleep(backoff_s)
+                continue
+
+            # Non-retryable or retries exhausted: sanitize error payload
             try:
-                err = resp.json()
+                err_payload = resp.json()
             except Exception:
-                err = {"raw": resp.text}
-            raise GraphRequestError(f"Graph {method} {url} failed: {resp.status_code} {err}")
-        return resp
+                err_payload = {"raw": resp.text[:500]}
+
+            sanitized = _sanitize_graph_error_payload(err_payload)
+            raise GraphRequestError(f"Graph {method} {url} failed: {resp.status_code} {sanitized}")
+
+        # Should not happen, but keep mypy happy
+        raise GraphRequestError(f"Graph {method} {url} failed after retries.")
 
     def resolve_site_id(self) -> str:
         if self._cached_site_id:
@@ -277,14 +352,7 @@ class M365SharePointClient:
     def download_file_bytes(self, item_id: str) -> bytes:
         drive_id = self.resolve_drive_id()
         url = f"{GRAPH_BASE_URL}/drives/{drive_id}/items/{item_id}/content"
-        token = self._get_access_token()
-        resp = self.session.get(
-            url,
-            headers={"Authorization": f"Bearer {token}"},
-            timeout=self.timeout_s,
-        )
-        if resp.status_code >= 400:
-            raise GraphRequestError(f"Download failed {resp.status_code}: {resp.text}")
+        resp = self._request("GET", url, accept="application/octet-stream")
         return resp.content
 
     def upload_json(self, folder_path: str, filename: str, payload: Dict[str, Any]) -> str:
@@ -299,18 +367,12 @@ class M365SharePointClient:
         encoded_dest = quote(dest)
         url = f"{GRAPH_BASE_URL}/drives/{drive_id}/root:/{encoded_dest}:/content"
 
-        token = self._get_access_token()
-        resp = self.session.put(
+        resp = self._request(
+            "PUT",
             url,
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "application/json; charset=utf-8",
-            },
             data=json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"),
-            timeout=self.timeout_s,
+            headers={"Content-Type": "application/json; charset=utf-8"},
         )
-        if resp.status_code >= 400:
-            raise GraphRequestError(f"Upload failed {resp.status_code}: {resp.text}")
 
         data = resp.json()
         return data.get("id", "")

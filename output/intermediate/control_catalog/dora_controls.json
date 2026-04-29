@@ -1,0 +1,371 @@
+{
+  "framework": "dora",
+  "controls": [
+    {
+      "canonical_id": "722c8253cd911267f99f85afdc626732feb0b13c1dec18435716d77d9f276355",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.GOV.01",
+        "title": "ICT risk management governance"
+      },
+      "description": "Define governance, roles, responsibilities and oversight for ICT risk management.",
+      "requirements": [
+        "Organization shall define roles and responsibilities for ICT risk management.",
+        "Organization shall ensure management oversight for ICT risk management."
+      ],
+      "expected_evidence_types": [
+        "policy",
+        "process",
+        "other"
+      ],
+      "metadata": {
+        "domain": "governance",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "b36878c43fbb9997f34e3811b58355cea90456d5e3d41e004731e749a8434949",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.GOV.02",
+        "title": "ICT risk management policy and framework"
+      },
+      "description": "Maintain documented ICT risk management policy/framework covering identification, protection, detection, response, recovery.",
+      "requirements": [
+        "Organization shall maintain an ICT risk management policy.",
+        "Organization shall maintain an ICT risk management framework with defined processes."
+      ],
+      "expected_evidence_types": [
+        "policy",
+        "procedure",
+        "process"
+      ],
+      "metadata": {
+        "domain": "governance",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "bd5483e381f34cab6c4b8fda650bcbd15b8f0adf9acc8ea931e77c4c037a67fa",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.AST.01",
+        "title": "Asset inventory and classification"
+      },
+      "description": "Maintain inventory of ICT assets and classify them to support protection and monitoring.",
+      "requirements": [
+        "Organization shall maintain an up-to-date inventory of ICT assets.",
+        "Organization shall classify assets based on criticality and risk."
+      ],
+      "expected_evidence_types": [
+        "policy",
+        "configuration",
+        "other"
+      ],
+      "metadata": {
+        "domain": "asset",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "cee1e785f08e856ae9a89604e98f925bf6e3c05326ede651ea933cf1da789952",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.IDM.01",
+        "title": "Identity and access management"
+      },
+      "description": "Manage identities and access rights; enforce least privilege and appropriate authentication.",
+      "requirements": [
+        "Organization shall implement IAM processes for provisioning, change and deprovisioning.",
+        "Organization shall enforce least privilege and periodic access reviews."
+      ],
+      "expected_evidence_types": [
+        "policy",
+        "procedure",
+        "logs"
+      ],
+      "metadata": {
+        "domain": "iam",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "3f0e6f54266a4c5d80c7b530c144df6f16e8c8e31e5d03c9de9084f3d72a1387",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.IDM.02",
+        "title": "Privileged access management"
+      },
+      "description": "Control and monitor privileged access, including strong authentication and session controls.",
+      "requirements": [
+        "Organization shall control privileged access via PAM or equivalent controls.",
+        "Organization shall monitor privileged sessions and retain logs."
+      ],
+      "expected_evidence_types": [
+        "policy",
+        "configuration",
+        "logs"
+      ],
+      "metadata": {
+        "domain": "iam",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "116925c473e76c842f76ba68629203d9232cec06a0d5e07ce9584a44457068fd",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.SEC.01",
+        "title": "Secure configuration baseline"
+      },
+      "description": "Define and enforce secure configuration baselines for critical ICT systems.",
+      "requirements": [
+        "Organization shall define secure configuration baselines.",
+        "Organization shall monitor and remediate configuration drift."
+      ],
+      "expected_evidence_types": [
+        "configuration",
+        "logs",
+        "test_results"
+      ],
+      "metadata": {
+        "domain": "security",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "654cb94d14473ca4807ec95ea77bafe12c8ce980945f5e7d965dce29178c0dc9",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.SEC.02",
+        "title": "Vulnerability management"
+      },
+      "description": "Identify, assess, remediate and track vulnerabilities in a timely manner.",
+      "requirements": [
+        "Organization shall perform vulnerability scanning and assessment.",
+        "Organization shall track remediation and risk acceptance."
+      ],
+      "expected_evidence_types": [
+        "logs",
+        "ticket",
+        "test_results"
+      ],
+      "metadata": {
+        "domain": "security",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "552d924bd6580d94cc64d75e585289bf7121d37f192e4d9f6d92964713e06855",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.SEC.03",
+        "title": "Cryptography and key management"
+      },
+      "description": "Use cryptography to protect data and manage keys securely.",
+      "requirements": [
+        "Organization shall protect sensitive data in transit and at rest where applicable.",
+        "Organization shall manage cryptographic keys securely."
+      ],
+      "expected_evidence_types": [
+        "policy",
+        "configuration"
+      ],
+      "metadata": {
+        "domain": "security",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "79cc7ff3bc622edb41cacdcf6c6bf8c87a186e2a6aa40e27f9a277f71a9ec892",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.MON.01",
+        "title": "Logging and monitoring"
+      },
+      "description": "Collect and monitor logs to detect anomalies and ICT-related incidents.",
+      "requirements": [
+        "Organization shall implement centralized logging for critical systems.",
+        "Organization shall monitor for anomalies and security events."
+      ],
+      "expected_evidence_types": [
+        "logs",
+        "configuration",
+        "process"
+      ],
+      "metadata": {
+        "domain": "monitoring",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "c1714e598b689b8477eb52252b2b71ba7c21aa9c3b781f3e0c9a3ff541cd3f32",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.INC.01",
+        "title": "Incident management process"
+      },
+      "description": "Define and operate an ICT incident management process including classification, response, escalation and reporting.",
+      "requirements": [
+        "Organization shall define an ICT incident management process.",
+        "Organization shall classify and record ICT-related incidents."
+      ],
+      "expected_evidence_types": [
+        "process",
+        "ticket",
+        "logs"
+      ],
+      "metadata": {
+        "domain": "incident",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "862223f562a982149a530e746ebda38adc276aa2a2e6866881b8f2a4215eece6",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.INC.02",
+        "title": "Incident reporting readiness"
+      },
+      "description": "Maintain readiness to meet regulatory incident reporting requirements (templates, timelines, data collection).",
+      "requirements": [
+        "Organization shall maintain incident reporting procedures aligned to regulatory requirements.",
+        "Organization shall ensure incident data required for reporting is collected and retained."
+      ],
+      "expected_evidence_types": [
+        "process",
+        "policy",
+        "other"
+      ],
+      "metadata": {
+        "domain": "incident",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "a9a2c8ebdab37e435805e38ab9bc695f54d4f6a434d967b6d08e6735c4498b03",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.BCP.01",
+        "title": "Business continuity and disaster recovery"
+      },
+      "description": "Maintain BCP/DR capabilities for critical ICT services, including backups, recovery objectives and testing.",
+      "requirements": [
+        "Organization shall define recovery objectives for critical services.",
+        "Organization shall perform regular backup and recovery testing."
+      ],
+      "expected_evidence_types": [
+        "policy",
+        "test_results",
+        "logs"
+      ],
+      "metadata": {
+        "domain": "resilience",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "b84486b139697180dff688c3e7a9fa5be6c9f026b97e05aa7f16b4a5fdbbcb29",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.BCP.02",
+        "title": "Resilience testing program"
+      },
+      "description": "Establish a resilience testing program proportionate to risk and criticality (including advanced testing where applicable).",
+      "requirements": [
+        "Organization shall define a resilience testing program.",
+        "Organization shall track and remediate findings from resilience tests."
+      ],
+      "expected_evidence_types": [
+        "test_results",
+        "ticket",
+        "process"
+      ],
+      "metadata": {
+        "domain": "resilience",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "f38b96382b4ed2e608aac18d7f8df4367bc66cb18041ef1a54c6b38e33d0b00a",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.TPR.01",
+        "title": "Third-party ICT risk management"
+      },
+      "description": "Manage ICT risks from third-party service providers with due diligence, contracting, monitoring and exit strategies.",
+      "requirements": [
+        "Organization shall perform due diligence for ICT third-party providers.",
+        "Organization shall monitor third-party performance and risks."
+      ],
+      "expected_evidence_types": [
+        "contract",
+        "policy",
+        "process"
+      ],
+      "metadata": {
+        "domain": "third_party",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "defeb06f3d25868cf76663c96007505bbe9aabc5a78f227b45e002671aaea1ec",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.TPR.02",
+        "title": "Third-party contracts and SLAs"
+      },
+      "description": "Ensure contracts/SLA include security, audit, access, incident notification, and data/location requirements where applicable.",
+      "requirements": [
+        "Organization shall ensure ICT third-party contracts include security and audit clauses.",
+        "Organization shall ensure incident notification obligations are defined."
+      ],
+      "expected_evidence_types": [
+        "contract",
+        "policy"
+      ],
+      "metadata": {
+        "domain": "third_party",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    },
+    {
+      "canonical_id": "7d074f4c31458ea2d9006b9a136719b1f24d3b7628671c7d22ad2e779db53a4c",
+      "ref": {
+        "framework": "dora",
+        "source_id": "DORA.TPR.03",
+        "title": "Exit strategy and portability"
+      },
+      "description": "Maintain exit plans for critical third-party ICT services including data portability and continuity.",
+      "requirements": [
+        "Organization shall define exit strategies for critical ICT third-party services.",
+        "Organization shall validate portability/exit procedures where applicable."
+      ],
+      "expected_evidence_types": [
+        "process",
+        "contract",
+        "test_results"
+      ],
+      "metadata": {
+        "domain": "third_party",
+        "catalog_version": "mvp-0.1",
+        "catalog_source_name": "EU DORA - curated derived controls (MVP)"
+      }
+    }
+  ]
+}

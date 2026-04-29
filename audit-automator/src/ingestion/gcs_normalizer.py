@@ -6,17 +6,17 @@ import os
 from dataclasses import asdict
 from typing import Optional
 
-from src.clients.gcs_client import GcsClient
-from src.constants import (
+from ..clients.gcs_client import GcsClient
+from ..constants import (
     NORMALIZED_DOCS_CUSTOMER_PREFIX,
     NORMALIZED_DOCS_REDACTED_PREFIX,
 )
-from src.ingestion.extractors.docx_extractor import normalize_docx
-from src.ingestion.extractors.txt_extractor import normalize_txt
-from src.ingestion.extractors.xlsx_extractor import normalize_xlsx
-from src.ingestion.normalize import normalized_document_to_json
-from src.ingestion.redaction import redact_text
-from src.ingestion.models import NormalizedDocument, SourceRef
+from .extractors.docx_extractor import normalize_docx
+from .extractors.txt_extractor import normalize_txt
+from .extractors.xlsx_extractor import normalize_xlsx
+from .normalize import normalized_document_to_json
+from .redaction import redact_text
+from .models import NormalizedDocument, SourceRef
 
 
 def _extension(path: str) -> str:

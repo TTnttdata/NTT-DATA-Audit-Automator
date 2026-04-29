@@ -1,0 +1,69 @@
+{
+  "target": {
+    "aal": "AAL2",
+    "ial": "IAL2",
+    "fal": "FAL2"
+  },
+  "min_confidence": 0.6,
+  "signals": [
+    {
+      "kind": "identity_evidence",
+      "present": true,
+      "confidence": 0.9,
+      "source_refs": ["gs://bucket/normalized_docs/customer/doc1.json"],
+      "details": {
+        "note": "Policy describes acceptable identity evidence collection."
+      }
+    },
+    {
+      "kind": "identity_resolution",
+      "present": true,
+      "confidence": 0.8,
+      "source_refs": ["sharepoint://tenant/sites/site/source_documents/iam_policy.docx"]
+    },
+    {
+      "kind": "identity_validation",
+      "present": true,
+      "confidence": 0.8,
+      "source_refs": ["sharepoint://tenant/sites/site/source_documents/iam_policy.docx"]
+    },
+    {
+      "kind": "verification",
+      "present": true,
+      "confidence": 0.75,
+      "source_refs": ["gs://bucket/normalized_docs/customer/doc2.json"]
+    },
+
+    {
+      "kind": "mfa",
+      "present": true,
+      "confidence": 0.95,
+      "source_refs": ["gs://bucket/normalized_docs/customer/entra_config.json"]
+    },
+    {
+      "kind": "session_management",
+      "present": true,
+      "confidence": 0.9,
+      "source_refs": ["gs://bucket/normalized_docs/customer/iam_policy.json"]
+    },
+    {
+      "kind": "risk_assessment",
+      "present": true,
+      "confidence": 0.7,
+      "source_refs": ["gs://bucket/normalized_docs/customer/risk_methodology.json"]
+    },
+
+    {
+      "kind": "federation_metadata",
+      "present": true,
+      "confidence": 0.9,
+      "source_refs": ["gs://bucket/normalized_docs/customer/saml_metadata.xml"]
+    },
+    {
+      "kind": "assertion_protection",
+      "present": true,
+      "confidence": 0.85,
+      "source_refs": ["gs://bucket/normalized_docs/customer/federation_policy.json"]
+    }
+  ]
+}

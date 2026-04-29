@@ -1,0 +1,18 @@
+{
+  "artifact": {
+    "version": "mvp-0.1",
+    "from_framework": "dora",
+    "to_framework": "bsi"
+  },
+  "stats": {
+    "mappings": 1,
+    "unique_from_controls": 1,
+    "total_to_refs": 1
+  },
+  "coverage": {
+    "from_total": 16.0,
+    "from_mapped": 1.0,
+    "from_coverage": 0.0625
+  },
+  "errors": []
+}

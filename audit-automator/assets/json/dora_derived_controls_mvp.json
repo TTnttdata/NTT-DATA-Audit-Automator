@@ -1,0 +1,186 @@
+{
+  "framework": "dora",
+  "version": "mvp-0.1",
+  "source": {
+    "name": "EU DORA - curated derived controls (MVP)",
+    "note": "This is a curated, internal control set derived from DORA requirements. It is not an official control catalog. Expand/review with compliance/legal."
+  },
+  "controls": [
+    {
+      "id": "DORA.GOV.01",
+      "title": "ICT risk management governance",
+      "description": "Define governance, roles, responsibilities and oversight for ICT risk management.",
+      "requirements": [
+        "Organization shall define roles and responsibilities for ICT risk management.",
+        "Organization shall ensure management oversight for ICT risk management."
+      ],
+      "expected_evidence_types": ["policy", "process", "other"],
+      "metadata": { "domain": "governance" }
+    },
+    {
+      "id": "DORA.GOV.02",
+      "title": "ICT risk management policy and framework",
+      "description": "Maintain documented ICT risk management policy/framework covering identification, protection, detection, response, recovery.",
+      "requirements": [
+        "Organization shall maintain an ICT risk management policy.",
+        "Organization shall maintain an ICT risk management framework with defined processes."
+      ],
+      "expected_evidence_types": ["policy", "procedure", "process"],
+      "metadata": { "domain": "governance" }
+    },
+    {
+      "id": "DORA.AST.01",
+      "title": "Asset inventory and classification",
+      "description": "Maintain inventory of ICT assets and classify them to support protection and monitoring.",
+      "requirements": [
+        "Organization shall maintain an up-to-date inventory of ICT assets.",
+        "Organization shall classify assets based on criticality and risk."
+      ],
+      "expected_evidence_types": ["policy", "configuration", "other"],
+      "metadata": { "domain": "asset" }
+    },
+    {
+      "id": "DORA.IDM.01",
+      "title": "Identity and access management",
+      "description": "Manage identities and access rights; enforce least privilege and appropriate authentication.",
+      "requirements": [
+        "Organization shall implement IAM processes for provisioning, change and deprovisioning.",
+        "Organization shall enforce least privilege and periodic access reviews."
+      ],
+      "expected_evidence_types": ["policy", "procedure", "logs"],
+      "metadata": { "domain": "iam" }
+    },
+    {
+      "id": "DORA.IDM.02",
+      "title": "Privileged access management",
+      "description": "Control and monitor privileged access, including strong authentication and session controls.",
+      "requirements": [
+        "Organization shall control privileged access via PAM or equivalent controls.",
+        "Organization shall monitor privileged sessions and retain logs."
+      ],
+      "expected_evidence_types": ["policy", "configuration", "logs"],
+      "metadata": { "domain": "iam" }
+    },
+    {
+      "id": "DORA.SEC.01",
+      "title": "Secure configuration baseline",
+      "description": "Define and enforce secure configuration baselines for critical ICT systems.",
+      "requirements": [
+        "Organization shall define secure configuration baselines.",
+        "Organization shall monitor and remediate configuration drift."
+      ],
+      "expected_evidence_types": ["configuration", "logs", "test_results"],
+      "metadata": { "domain": "security" }
+    },
+    {
+      "id": "DORA.SEC.02",
+      "title": "Vulnerability management",
+      "description": "Identify, assess, remediate and track vulnerabilities in a timely manner.",
+      "requirements": [
+        "Organization shall perform vulnerability scanning and assessment.",
+        "Organization shall track remediation and risk acceptance."
+      ],
+      "expected_evidence_types": ["logs", "ticket", "test_results"],
+      "metadata": { "domain": "security" }
+    },
+    {
+      "id": "DORA.SEC.03",
+      "title": "Cryptography and key management",
+      "description": "Use cryptography to protect data and manage keys securely.",
+      "requirements": [
+        "Organization shall protect sensitive data in transit and at rest where applicable.",
+        "Organization shall manage cryptographic keys securely."
+      ],
+      "expected_evidence_types": ["policy", "configuration"],
+      "metadata": { "domain": "security" }
+    },
+    {
+      "id": "DORA.MON.01",
+      "title": "Logging and monitoring",
+      "description": "Collect and monitor logs to detect anomalies and ICT-related incidents.",
+      "requirements": [
+        "Organization shall implement centralized logging for critical systems.",
+        "Organization shall monitor for anomalies and security events."
+      ],
+      "expected_evidence_types": ["logs", "configuration", "process"],
+      "metadata": { "domain": "monitoring" }
+    },
+    {
+      "id": "DORA.INC.01",
+      "title": "Incident management process",
+      "description": "Define and operate an ICT incident management process including classification, response, escalation and reporting.",
+      "requirements": [
+        "Organization shall define an ICT incident management process.",
+        "Organization shall classify and record ICT-related incidents."
+      ],
+      "expected_evidence_types": ["process", "ticket", "logs"],
+      "metadata": { "domain": "incident" }
+    },
+    {
+      "id": "DORA.INC.02",
+      "title": "Incident reporting readiness",
+      "description": "Maintain readiness to meet regulatory incident reporting requirements (templates, timelines, data collection).",
+      "requirements": [
+        "Organization shall maintain incident reporting procedures aligned to regulatory requirements.",
+        "Organization shall ensure incident data required for reporting is collected and retained."
+      ],
+      "expected_evidence_types": ["process", "policy", "other"],
+      "metadata": { "domain": "incident" }
+    },
+    {
+      "id": "DORA.BCP.01",
+      "title": "Business continuity and disaster recovery",
+      "description": "Maintain BCP/DR capabilities for critical ICT services, including backups, recovery objectives and testing.",
+      "requirements": [
+        "Organization shall define recovery objectives for critical services.",
+        "Organization shall perform regular backup and recovery testing."
+      ],
+      "expected_evidence_types": ["policy", "test_results", "logs"],
+      "metadata": { "domain": "resilience" }
+    },
+    {
+      "id": "DORA.BCP.02",
+      "title": "Resilience testing program",
+      "description": "Establish a resilience testing program proportionate to risk and criticality (including advanced testing where applicable).",
+      "requirements": [
+        "Organization shall define a resilience testing program.",
+        "Organization shall track and remediate findings from resilience tests."
+      ],
+      "expected_evidence_types": ["test_results", "ticket", "process"],
+      "metadata": { "domain": "resilience" }
+    },
+    {
+      "id": "DORA.TPR.01",
+      "title": "Third-party ICT risk management",
+      "description": "Manage ICT risks from third-party service providers with due diligence, contracting, monitoring and exit strategies.",
+      "requirements": [
+        "Organization shall perform due diligence for ICT third-party providers.",
+        "Organization shall monitor third-party performance and risks."
+      ],
+      "expected_evidence_types": ["contract", "policy", "process"],
+      "metadata": { "domain": "third_party" }
+    },
+    {
+      "id": "DORA.TPR.02",
+      "title": "Third-party contracts and SLAs",
+      "description": "Ensure contracts/SLA include security, audit, access, incident notification, and data/location requirements where applicable.",
+      "requirements": [
+        "Organization shall ensure ICT third-party contracts include security and audit clauses.",
+        "Organization shall ensure incident notification obligations are defined."
+      ],
+      "expected_evidence_types": ["contract", "policy"],
+      "metadata": { "domain": "third_party" }
+    },
+    {
+      "id": "DORA.TPR.03",
+      "title": "Exit strategy and portability",
+      "description": "Maintain exit plans for critical third-party ICT services including data portability and continuity.",
+      "requirements": [
+        "Organization shall define exit strategies for critical ICT third-party services.",
+        "Organization shall validate portability/exit procedures where applicable."
+      ],
+      "expected_evidence_types": ["process", "contract", "test_results"],
+      "metadata": { "domain": "third_party" }
+    }
+  ]
+}

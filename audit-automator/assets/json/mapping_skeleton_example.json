@@ -1,0 +1,27 @@
+{
+  "version": "mvp-0.1",
+  "from_framework": "dora",
+  "to_framework": "bsi",
+  "mappings": [
+    {
+      "from_control": {
+        "framework": "dora",
+        "source_id": "DORA.IDM.01",
+        "title": "Identity and access management"
+      },
+      "to_controls": [
+        {
+          "framework": "bsi",
+          "source_id": "OPS.1.1.1.A1",
+          "title": null
+        }
+      ],
+      "strength": "partial",
+      "rationale": "Both address IAM processes and least privilege. Exact BSI control IDs require review against the OSCAL catalog.",
+      "metadata": {
+        "created_by": "mvp-template",
+        "review_status": "draft"
+      }
+    }
+  ]
+}

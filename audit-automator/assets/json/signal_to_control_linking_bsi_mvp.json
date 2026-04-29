@@ -1,0 +1,38 @@
+{
+  "version": "mvp-0.1",
+  "framework": "bsi",
+  "rules": [
+    {
+      "signal_kind": "mfa",
+      "controls": [
+        {
+          "source_id": "OPS.1.1.1.A1",
+          "rationale": "MVP rule: evidence of MFA suggests presence of IAM-related control implementation. Review required for correct BSI mapping."
+        }
+      ]
+    },
+    {
+      "signal_kind": "logs",
+      "controls": [
+        {
+          "source_id": "OPS.1.1.1.A3",
+          "rationale": "MVP rule: evidence of logging/audit logs suggests operational logging controls. Review required for correct BSI mapping."
+        }
+      ]
+    },
+    {
+      "signal_kind": "session_management",
+      "controls": [
+        {
+          "source_id": "OPS.1.1.1.A8",
+          "rationale": "MVP rule: session timeout/reauth suggests session management requirements. Review required for correct BSI mapping."
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "created_by": "phase-5-mvp",
+    "review_status": "draft",
+    "note": "This is a minimal starting point. Expand and review against BSI OSCAL catalog."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "framework": "nist_800_53",
+  "version": "mvp-0.1",
+  "source": {
+    "name": "NIST SP 800-53 (curated subset, MVP)",
+    "note": "Curated subset of NIST 800-53 control identifiers and short descriptions for MVP. Expand using official sources/OSCAL as needed."
+  },
+  "controls": [
+    { "id": "AC-1", "title": "Access Control Policy and Procedures", "description": "Establish and disseminate access control policy and procedures.", "requirements": [], "expected_evidence_types": ["policy", "procedure"], "metadata": { "family": "AC" } },
+    { "id": "AC-2", "title": "Account Management", "description": "Manage information system accounts including creation, modification, disabling, monitoring, and review.", "requirements": [], "expected_evidence_types": ["procedure", "logs"], "metadata": { "family": "AC" } },
+    { "id": "AC-3", "title": "Access Enforcement", "description": "Enforce approved authorizations for logical access to information and system resources.", "requirements": [], "expected_evidence_types": ["configuration", "logs"], "metadata": { "family": "AC" } },
+    { "id": "AC-5", "title": "Separation of Duties", "description": "Separate duties to reduce risk of malevolent activity without collusion.", "requirements": [], "expected_evidence_types": ["policy", "process"], "metadata": { "family": "AC" } },
+    { "id": "AC-6", "title": "Least Privilege", "description": "Employ the principle of least privilege including for privileged accounts and functions.", "requirements": [], "expected_evidence_types": ["policy", "configuration", "logs"], "metadata": { "family": "AC" } },
+    { "id": "AC-7", "title": "Unsuccessful Logon Attempts", "description": "Limit unsuccessful logon attempts.", "requirements": [], "expected_evidence_types": ["configuration", "logs"], "metadata": { "family": "AC" } },
+    { "id": "AC-17", "title": "Remote Access", "description": "Establish and manage remote access including authorization and monitoring.", "requirements": [], "expected_evidence_types": ["policy", "configuration", "logs"], "metadata": { "family": "AC" } },
+
+    { "id": "AT-2", "title": "Security Awareness Training", "description": "Provide security awareness training to system users.", "requirements": [], "expected_evidence_types": ["training", "other"], "metadata": { "family": "AT" } },
+
+    { "id": "AU-2", "title": "Event Logging", "description": "Determine and document event types to be logged.", "requirements": [], "expected_evidence_types": ["policy", "configuration"], "metadata": { "family": "AU" } },
+    { "id": "AU-6", "title": "Audit Record Review, Analysis, and Reporting", "description": "Review and analyze audit records for indications of inappropriate or unusual activity.", "requirements": [], "expected_evidence_types": ["process", "logs"], "metadata": { "family": "AU" } },
+    { "id": "AU-12", "title": "Audit Record Generation", "description": "Generate audit records for defined events.", "requirements": [], "expected_evidence_types": ["configuration", "logs"], "metadata": { "family": "AU" } },
+
+    { "id": "CA-2", "title": "Control Assessments", "description": "Assess security and privacy controls to determine effectiveness.", "requirements": [], "expected_evidence_types": ["test_results", "other"], "metadata": { "family": "CA" } },
+    { "id": "CA-7", "title": "Continuous Monitoring", "description": "Develop and implement a continuous monitoring strategy.", "requirements": [], "expected_evidence_types": ["process", "logs"], "metadata": { "family": "CA" } },
+
+    { "id": "CM-2", "title": "Baseline Configuration", "description": "Develop, document, and maintain baseline configurations.", "requirements": [], "expected_evidence_types": ["configuration", "process"], "metadata": { "family": "CM" } },
+    { "id": "CM-6", "title": "Configuration Settings", "description": "Establish and document configuration settings; enforce in system components.", "requirements": [], "expected_evidence_types": ["configuration", "policy"], "metadata": { "family": "CM" } },
+
+    { "id": "CP-2", "title": "Contingency Plan", "description": "Develop contingency plan for information systems.", "requirements": [], "expected_evidence_types": ["policy", "process"], "metadata": { "family": "CP" } },
+    { "id": "CP-4", "title": "Contingency Plan Testing", "description": "Test contingency plan to determine effectiveness and identify improvements.", "requirements": [], "expected_evidence_types": ["test_results", "process"], "metadata": { "family": "CP" } },
+    { "id": "CP-9", "title": "System Backup", "description": "Conduct backups of user-level and system-level information.", "requirements": [], "expected_evidence_types": ["configuration", "logs", "test_results"], "metadata": { "family": "CP" } },
+
+    { "id": "IA-2", "title": "Identification and Authentication (Organizational Users)", "description": "Uniquely identify and authenticate organizational users.", "requirements": [], "expected_evidence_types": ["configuration", "policy"], "metadata": { "family": "IA" } },
+    { "id": "IA-5", "title": "Authenticator Management", "description": "Manage authenticators including complexity, expiration, protection, and revocation.", "requirements": [], "expected_evidence_types": ["policy", "configuration"], "metadata": { "family": "IA" } },
+
+    { "id": "IR-1", "title": "Incident Response Policy and Procedures", "description": "Establish and disseminate incident response policy and procedures.", "requirements": [], "expected_evidence_types": ["policy", "procedure"], "metadata": { "family": "IR" } },
+    { "id": "IR-4", "title": "Incident Handling", "description": "Implement an incident handling capability for preparation, detection, analysis, containment, eradication, and recovery.", "requirements": [], "expected_evidence_types": ["process", "ticket", "logs"], "metadata": { "family": "IR" } },
+    { "id": "IR-6", "title": "Incident Reporting", "description": "Require personnel to report suspected incidents and track incident reporting.", "requirements": [], "expected_evidence_types": ["process", "ticket"], "metadata": { "family": "IR" } },
+
+    { "id": "MA-2", "title": "Controlled Maintenance", "description": "Schedule, document, and review maintenance and repairs on system components.", "requirements": [], "expected_evidence_types": ["process", "ticket"], "metadata": { "family": "MA" } },
+
+    { "id": "MP-5", "title": "Media Transport", "description": "Protect and control digital and non-digital media during transport.", "requirements": [], "expected_evidence_types": ["policy", "process"], "metadata": { "family": "MP" } },
+
+    { "id": "PE-2", "title": "Physical Access Authorizations", "description": "Develop, approve, and maintain a list of individuals with authorized physical access.", "requirements": [], "expected_evidence_types": ["process", "other"], "metadata": { "family": "PE" } },
+
+    { "id": "PL-2", "title": "System Security and Privacy Plan", "description": "Develop, document, and update system security and privacy plan.", "requirements": [], "expected_evidence_types": ["policy", "other"], "metadata": { "family": "PL" } },
+
+    { "id": "RA-3", "title": "Risk Assessment", "description": "Conduct risk assessments including threat and vulnerability identification and likelihood/impact.", "requirements": [], "expected_evidence_types": ["process", "other"], "metadata": { "family": "RA" } },
+    { "id": "RA-5", "title": "Vulnerability Monitoring and Scanning", "description": "Scan for vulnerabilities and monitor for changes to system vulnerabilities.", "requirements": [], "expected_evidence_types": ["logs", "test_results", "ticket"], "metadata": { "family": "RA" } },
+
+    { "id": "SA-9", "title": "External System Services", "description": "Require external service providers to comply with organizational security requirements.", "requirements": [], "expected_evidence_types": ["contract", "policy"], "metadata": { "family": "SA" } },
+
+    { "id": "SC-7", "title": "Boundary Protection", "description": "Monitor and control communications at external boundaries and key internal boundaries.", "requirements": [], "expected_evidence_types": ["architecture", "configuration", "logs"], "metadata": { "family": "SC" } },
+    { "id": "SC-8", "title": "Transmission Confidentiality and Integrity", "description": "Protect confidentiality and integrity of transmitted information.", "requirements": [], "expected_evidence_types": ["configuration", "policy"], "metadata": { "family": "SC" } },
+    { "id": "SC-12", "title": "Cryptographic Key Establishment and Management", "description": "Establish and manage cryptographic keys.", "requirements": [], "expected_evidence_types": ["policy", "configuration"], "metadata": { "family": "SC" } },
+    { "id": "SC-13", "title": "Cryptographic Protection", "description": "Employ cryptography to prevent unauthorized disclosure or modification of information.", "requirements": [], "expected_evidence_types": ["policy", "configuration"], "metadata": { "family": "SC" } },
+
+    { "id": "SI-2", "title": "Flaw Remediation", "description": "Identify, report, and correct system flaws in a timely manner.", "requirements": [], "expected_evidence_types": ["ticket", "logs"], "metadata": { "family": "SI" } },
+    { "id": "SI-3", "title": "Malicious Code Protection", "description": "Employ malicious code protection mechanisms.", "requirements": [], "expected_evidence_types": ["configuration", "logs"], "metadata": { "family": "SI" } },
+    { "id": "SI-4", "title": "System Monitoring", "description": "Monitor the system to detect attacks and indicators of potential attacks.", "requirements": [], "expected_evidence_types": ["logs", "configuration"], "metadata": { "family": "SI" } }
+  ]
+}
