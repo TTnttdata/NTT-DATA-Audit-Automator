@@ -11,8 +11,8 @@ from google.api_core import exceptions as api_core_exceptions
 from jsonschema import validate, ValidationError
 from vertexai.generative_models import GenerativeModel, GenerationConfig, Part
 
-from src.config import AppConfig
-from src.constants import GROUND_TRUTH_MODEL
+from ..config import AppConfig
+from ..constants import GROUND_TRUTH_MODEL
 
 MAX_RETRIES = 5
 PROMPT_CONFIG_PATH = "assets/json/prompt_config.json"

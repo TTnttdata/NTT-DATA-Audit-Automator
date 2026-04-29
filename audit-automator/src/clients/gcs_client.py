@@ -2,7 +2,8 @@
 import logging
 import asyncio
 from google.cloud import storage
-from src.config import AppConfig
+
+from ..config import AppConfig
 
 class GcsClient:
     """A client for all Google Cloud Storage interactions."""

@@ -41,7 +41,7 @@ This optional step produces canonical JSON documents for non-PDF sources (TXT/DO
 
 Run:
 ```bash
-# Requires the usual GCP/GCS environment variables (bucket, prefixes, etc.)
+# Run from the repo root. This requires the usual GCP/GCS environment variables (bucket, prefixes, etc.)
 python -m audit-automator.src.main --normalize-docs
 ```
 

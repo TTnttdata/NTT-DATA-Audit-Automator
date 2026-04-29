@@ -6,10 +6,7 @@ import asyncio
 from .config import get_config
 from .logging_setup import setup_logging
 from .clients.gcs_client import GcsClient
-from .clients.rag_client import RagClient
 from .clients.ai_client import AiClient
-from .audit.controller import AuditController
-from .audit.report_generator import ReportGenerator
 
 async def main_async():
     """
@@ -66,18 +63,24 @@ async def main_async():
     ai_client = AiClient(config)
 
     if args.normalize_docs:
-        from src.ingestion.gcs_normalizer import normalize_gcs_sources
+        from .ingestion.gcs_normalizer import normalize_gcs_sources
+
         summary = normalize_gcs_sources(gcs=gcs_client, source_prefix=config.source_prefix, write_redacted=True)
         print(summary)
         return
 
     if args.generate_report:
         logging.info("Starting final report assembly...")
+        from .audit.report_generator import ReportGenerator
+
         generator = ReportGenerator(config, gcs_client)
         await generator.assemble_report()
         return
-        
+
     # For all other tasks, we need the RagClient (Document Finder)
+    from .clients.rag_client import RagClient
+    from .audit.controller import AuditController
+
     logging.info("Initializing Document Finder Client...")
     try:
         rag_client = await RagClient.create(config, gcs_client, ai_client, force_remap=args.force)

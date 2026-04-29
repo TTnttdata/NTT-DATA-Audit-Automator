@@ -1,7 +1,8 @@
 # src/logging_setup.py
 import logging
 import sys
-from src.config import AppConfig
+
+from .config import AppConfig
 
 def setup_logging(config: AppConfig):
     """
