@@ -48,7 +48,17 @@ async def main_async():
     group.add_argument(
         '--normalize-docs',
         action='store_true',
-        help='Normalize supported source documents (TXT/DOCX/XLSX) into canonical JSON (full + redacted).'
+        help='Normalize supported source documents (TXT/DOCX/XLSX) from GCS into canonical JSON (full + redacted).'
+    )
+    group.add_argument(
+        '--normalize-docs-sharepoint',
+        action='store_true',
+        help='Normalize supported SharePoint source documents (TXT/DOCX/XLSX) into canonical JSON (full + redacted).'
+    )
+    group.add_argument(
+        '--m365-healthcheck',
+        action='store_true',
+        help='Verify Microsoft Graph/SharePoint connectivity and permissions (token, site, drive, folder listing).'
     )
 
     parser.add_argument(
@@ -66,6 +76,23 @@ async def main_async():
         from .ingestion.gcs_normalizer import normalize_gcs_sources
 
         summary = normalize_gcs_sources(gcs=gcs_client, source_prefix=config.source_prefix, write_redacted=True)
+        print(summary)
+        return
+
+    if args.m365_healthcheck:
+        from .clients.m365_sharepoint_client import M365SharePointClient
+
+        sp = M365SharePointClient.from_env()
+        result = sp.healthcheck()
+        print(result)
+        return
+
+    if args.normalize_docs_sharepoint:
+        from .clients.m365_sharepoint_client import M365SharePointClient
+        from .ingestion.sharepoint_normalizer import normalize_sharepoint_sources
+
+        sp = M365SharePointClient.from_env()
+        summary = normalize_sharepoint_sources(sp=sp, write_redacted=True)
         print(summary)
         return
 

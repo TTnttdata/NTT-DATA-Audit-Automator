@@ -45,6 +45,33 @@ Run:
 python -m audit-automator.src.main --normalize-docs
 ```
 
+Microsoft 365 / SharePoint Normalization (MVP1)
+This optional step normalizes supported Office sources from a SharePoint document library folder and uploads the canonical JSON artifacts back to SharePoint.
+
+Commands:
+```bash
+# Verify token + site + library + folder access (no downloads beyond listing)
+python -m audit-automator.src.main --m365-healthcheck
+
+# Normalize TXT/DOCX/XLSX from SharePoint into canonical JSON (customer + redacted) and upload to output folder
+python -m audit-automator.src.main --normalize-docs-sharepoint
+```
+
+Required environment variables (no secrets in repo):
+- `M365_TENANT_ID`
+- `M365_CLIENT_ID`
+- `M365_CERT_THUMBPRINT`
+- `M365_CERT_PRIVATE_KEY_PATH` (recommended) or `M365_CERT_PRIVATE_KEY_PEM`
+- `SP_SITE_URL` (e.g. `https://tononi.sharepoint.com/sites/allcompany`)
+- `SP_LIBRARY` (e.g. `Shared Documents`)
+- `SP_SOURCE_FOLDER` (e.g. `/source_documents`)
+- `SP_OUTPUT_FOLDER` (e.g. `/output/intermediate/normalized_docs`)
+
+Permissions best practice:
+- Entra App-only auth with certificate
+- Microsoft Graph Application permission: `Sites.Selected`
+- Explicit site grant for the target site with role `write` (to upload outputs)
+
 1.  **Infrastructure Deployment:** If this is the very first run, use Terraform in the `terraform/` directory to create the GCS Bucket, VPC Network, and all necessary Vertex AI and IAM resources.
 2.  **Upload Customer Documents:** Upload the customer's documentation (PDFs), including any previous audit reports, to the `source_documents/` path in the GCS bucket.
 3.  **Deploy the Job Container:** Build and deploy the application container to Cloud Run Jobs.

@@ -6,6 +6,7 @@ google-cloud-documentai
 # For local development, to load .env files
 python-dotenv
 jsonschema # For validating AI model outputs
+msal # Entra ID / Microsoft Graph auth (app-only via certificate)
 PyMuPDF # For PDF processing (provides 'fitz' module)
 
 # Office file ingestion
