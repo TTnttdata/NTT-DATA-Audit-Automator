@@ -3,7 +3,7 @@ import argparse
 import logging
 import asyncio
 
-from .config import config
+from .config import get_config
 from .logging_setup import setup_logging
 from .clients.gcs_client import GcsClient
 from .clients.rag_client import RagClient
@@ -15,6 +15,7 @@ async def main_async():
     """
     Asynchronous main function to handle all pipeline operations.
     """
+    config = get_config()
     setup_logging(config)
 
     parser = argparse.ArgumentParser(

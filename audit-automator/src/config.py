@@ -56,10 +56,12 @@ def load_config_from_env() -> AppConfig:
 
     return AppConfig(**config_values)
 
-# Create a singleton instance to be imported by other modules.
-# The try/except block ensures the application exits gracefully if config is invalid.
-try:
-    config = load_config_from_env()
-except ValueError as e:
-    print(e)
-    exit(1)
+def get_config() -> AppConfig:
+    """
+    Lazy config accessor.
+
+    Why:
+    - Avoids side effects (`exit(1)`) at import time, improving testability and
+      allowing modules to be imported in isolation.
+    """
+    return load_config_from_env()
