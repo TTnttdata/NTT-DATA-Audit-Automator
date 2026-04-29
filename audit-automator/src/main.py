@@ -12,9 +12,6 @@ async def main_async():
     """
     Asynchronous main function to handle all pipeline operations.
     """
-    config = get_config()
-    setup_logging(config)
-
     parser = argparse.ArgumentParser(
         description="BSI Grundschutz Audit Automation Pipeline."
     )
@@ -69,6 +66,28 @@ async def main_async():
 
     args = parser.parse_args()
 
+    # These modes should work without any GCP env/config. They use only Microsoft Graph env vars.
+    if args.m365_healthcheck or args.normalize_docs_sharepoint:
+        if args.m365_healthcheck:
+            from .clients.m365_sharepoint_client import M365SharePointClient
+
+            sp = M365SharePointClient.from_env()
+            result = sp.healthcheck()
+            print(result)
+            return
+
+        from .clients.m365_sharepoint_client import M365SharePointClient
+        from .ingestion.sharepoint_normalizer import normalize_sharepoint_sources
+
+        sp = M365SharePointClient.from_env()
+        summary = normalize_sharepoint_sources(sp=sp, write_redacted=True)
+        print(summary)
+        return
+
+    # For all remaining tasks we need the standard GCP-backed configuration.
+    config = get_config()
+    setup_logging(config)
+
     gcs_client = GcsClient(config)
     ai_client = AiClient(config)
 
@@ -79,22 +98,6 @@ async def main_async():
         print(summary)
         return
 
-    if args.m365_healthcheck:
-        from .clients.m365_sharepoint_client import M365SharePointClient
-
-        sp = M365SharePointClient.from_env()
-        result = sp.healthcheck()
-        print(result)
-        return
-
-    if args.normalize_docs_sharepoint:
-        from .clients.m365_sharepoint_client import M365SharePointClient
-        from .ingestion.sharepoint_normalizer import normalize_sharepoint_sources
-
-        sp = M365SharePointClient.from_env()
-        summary = normalize_sharepoint_sources(sp=sp, write_redacted=True)
-        print(summary)
-        return
 
     if args.generate_report:
         logging.info("Starting final report assembly...")
