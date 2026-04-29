@@ -86,13 +86,21 @@ class M365SharePointClient:
 
     @classmethod
     def from_env(cls) -> "M365SharePointClient":
-        """Create client from environment variables (no secrets committed)."""
+        """Create client from environment variables (no secrets committed).
+
+        Supported key sources:
+        - PEM: set M365_CERT_PRIVATE_KEY_PEM or M365_CERT_PRIVATE_KEY_PATH
+        - PFX: set M365_CERT_PFX_PATH and M365_CERT_PFX_PASSWORD (Windows-friendly)
+        """
         tenant_id = os.getenv("M365_TENANT_ID") or ""
         client_id = os.getenv("M365_CLIENT_ID") or ""
         cert_thumbprint = os.getenv("M365_CERT_THUMBPRINT") or ""
 
         private_key_pem = os.getenv("M365_CERT_PRIVATE_KEY_PEM")
         private_key_path = os.getenv("M365_CERT_PRIVATE_KEY_PATH")
+
+        pfx_path = os.getenv("M365_CERT_PFX_PATH")
+        pfx_password = os.getenv("M365_CERT_PFX_PASSWORD")
 
         if not private_key_pem and private_key_path:
             with open(private_key_path, "r", encoding="utf-8") as f:
@@ -112,17 +120,49 @@ class M365SharePointClient:
         ]:
             if not value:
                 missing.append(name)
-        if not private_key_pem:
-            missing.append("M365_CERT_PRIVATE_KEY_PEM or M365_CERT_PRIVATE_KEY_PATH")
+
+        has_pem = bool(private_key_pem)
+        has_pfx = bool(pfx_path and pfx_password)
+
+        if not (has_pem or has_pfx):
+            missing.append(
+                "M365_CERT_PRIVATE_KEY_PEM or M365_CERT_PRIVATE_KEY_PATH or (M365_CERT_PFX_PATH + M365_CERT_PFX_PASSWORD)"
+            )
 
         if missing:
             raise ValueError(f"Missing required env vars: {', '.join(missing)}")
+
+        if has_pfx:
+            with open(pfx_path, "rb") as f:
+                pfx_bytes = f.read()
+
+            return cls(
+                tenant_id=tenant_id,
+                client_id=client_id,
+                cert_thumbprint=cert_thumbprint,
+                private_key_pem="",
+                location=SharePointLocation(
+                    site_url=site_url,
+                    library=library,
+                    source_folder=source_folder,
+                    output_folder=output_folder,
+                ),
+                msal_app=msal.ConfidentialClientApplication(
+                    client_id=client_id,
+                    authority=f"https://login.microsoftonline.com/{tenant_id}",
+                    client_credential={
+                        "thumbprint": cert_thumbprint,
+                        "private_key_pfx": pfx_bytes,
+                        "passphrase": pfx_password,
+                    },
+                ),
+            )
 
         return cls(
             tenant_id=tenant_id,
             client_id=client_id,
             cert_thumbprint=cert_thumbprint,
-            private_key_pem=private_key_pem,
+            private_key_pem=private_key_pem or "",
             location=SharePointLocation(
                 site_url=site_url,
                 library=library,
