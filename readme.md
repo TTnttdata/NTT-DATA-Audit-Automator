@@ -34,6 +34,17 @@ Use this only if you need to start from a "scorched-earth" state, for example, f
 
 ### Standard Workflow
 
+#### Normalized Document Ingestion (MVP1)
+This optional step produces canonical JSON documents for non-PDF sources (TXT/DOCX/XLSX) in two variants:
+- **Full customer text** (restricted prefix): `output/intermediate/normalized_docs/customer/`
+- **Redacted text** (safer for AI/RAG prompts): `output/intermediate/normalized_docs/redacted/`
+
+Run:
+```bash
+# Requires the usual GCP/GCS environment variables (bucket, prefixes, etc.)
+python -m audit-automator.src.main --normalize-docs
+```
+
 1.  **Infrastructure Deployment:** If this is the very first run, use Terraform in the `terraform/` directory to create the GCS Bucket, VPC Network, and all necessary Vertex AI and IAM resources.
 2.  **Upload Customer Documents:** Upload the customer's documentation (PDFs), including any previous audit reports, to the `source_documents/` path in the GCS bucket.
 3.  **Deploy the Job Container:** Build and deploy the application container to Cloud Run Jobs.
