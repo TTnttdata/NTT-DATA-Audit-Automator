@@ -31,6 +31,13 @@ DOC_AI_BATCH_RESULTS_PREFIX = f"{TEMP_BASE}/doc_ai_results/"
 # =============================================================================
 INTERMEDIARY_BASE = "output/intermediate"
 
+# =============================================================================
+# NORMALIZED DOCUMENTS (MVP1 Ingestion)
+# =============================================================================
+NORMALIZED_DOCS_BASE = f"{INTERMEDIARY_BASE}/normalized_docs"
+NORMALIZED_DOCS_CUSTOMER_PREFIX = f"{NORMALIZED_DOCS_BASE}/customer/"
+NORMALIZED_DOCS_REDACTED_PREFIX = f"{NORMALIZED_DOCS_BASE}/redacted/"
+
 # Grundschutz-Check-Extraction stage paths
 GS_EXTRACTION_BASE = f"{INTERMEDIARY_BASE}/gs_extraction"
 GROUND_TRUTH_MAP_PATH = f"{GS_EXTRACTION_BASE}/system_structure_map.json"

@@ -48,6 +48,11 @@ async def main_async():
         action='store_true',
         help='Assemble the final report from completed stage stubs.'
     )
+    group.add_argument(
+        '--normalize-docs',
+        action='store_true',
+        help='Normalize supported source documents (TXT/DOCX/XLSX) into canonical JSON (full + redacted).'
+    )
 
     parser.add_argument(
         '--force',
@@ -59,6 +64,12 @@ async def main_async():
 
     gcs_client = GcsClient(config)
     ai_client = AiClient(config)
+
+    if args.normalize_docs:
+        from src.ingestion.gcs_normalizer import normalize_gcs_sources
+        summary = normalize_gcs_sources(gcs=gcs_client, source_prefix=config.source_prefix, write_redacted=True)
+        print(summary)
+        return
 
     if args.generate_report:
         logging.info("Starting final report assembly...")
