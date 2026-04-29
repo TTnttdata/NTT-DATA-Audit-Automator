@@ -1,4 +1,13 @@
+import os
+import sys
 import unittest
+
+# Ensure "audit-automator/src" is importable as top-level package "src" when tests are run from repo root.
+_THIS_DIR = os.path.dirname(__file__)
+# Add "audit-automator" to sys.path so that "src" can be imported as a top-level package.
+_AUDIT_AUTOMATOR_ROOT = os.path.abspath(os.path.join(_THIS_DIR, ".."))
+if _AUDIT_AUTOMATOR_ROOT not in sys.path:
+    sys.path.insert(0, _AUDIT_AUTOMATOR_ROOT)
 
 from src.clients.m365_sharepoint_client import M365SharePointClient, SharePointLocation
 
